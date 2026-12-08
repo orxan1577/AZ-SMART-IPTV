@@ -184,7 +184,7 @@ https://edge1.socialsmart.tv/iceltv/bant1/playlist.m3u8
 #EXTINF:-1 tvg-id="Kanal3.tr@SD" tvg-logo="https://i.imgur.com/eXErSv0.png" group-title="TURK_KANALLARI | General",Kanal 3 (1080p) [Not 24/7]
 https://live.artidijitalmedya.com/artidijital_kanal3/kanal3/playlist.m3u8
 #EXTINF:-1 tvg-id="Kanal7.tr@SD" tvg-logo="https://i.imgur.com/0gq9xOm.png" group-title="TURK_KANALLARI | Entertainment",Kanal 7 (720p)
-https://kanal7.blutv.com/blutv_kanal7_live/live.m3u8
+https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
 #EXTINF:-1 tvg-id="Kanal12.tr@SD" tvg-logo="https://i.imgur.com/51xCkXG.png" group-title="TURK_KANALLARI | General",Kanal 12 (720p)
 https://live.artidijitalmedya.com/artidijital_kanal12/kanal12/playlist.m3u8
 #EXTINF:-1 tvg-id="Kanal15.tr@SD" tvg-logo="https://i.imgur.com/wb1Cdc9.png" group-title="TURK_KANALLARI | General",Kanal 15 (720p) [Not 24/7]
@@ -8876,7 +8876,7 @@ https://zns-edge1.streamcomedia.cloud/znstv13/zns1080p_stream/playlist.m3u8
 #EXTINF:-1 tvg-id="ZooMoo.sg@SD" tvg-logo="https://i.imgur.com/ciTJrnl.png" group-title="XARICI | Kids",ZooMoo (1080p)
 https://zoomoo-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="SpaceTV.az" tvg-name="Space TV" group-title="Azərbaycan",Space TV
-http://erlyvideo.izone.az:80/spacetv/mono.m3u8
+https://operativmm.az/tvs/space/stream8/index.m3u8
 
 #EXTINF:-1 tvg-name="Dünya TV" group-title="Azərbaycan",Dünya TV
 https://stream.dunyatv.az/live/dunyatv.m3u8
@@ -8892,7 +8892,7 @@ https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 http://109.205.166.68/server124/aztv/index3.m3u8?e=1676581573&st=AzGSZjk1DpXY1SLc1m4OvA
 
 #EXTINF:-1 tvg-name="Xəzər TV" group-title="Azərbaycan",Xəzər TV
-http://flussonic.izone.az:80/xezertv/mono.m3u8
+https://xezer.tvstream.az/hls/stream/index.m3u8
 
 #EXTINF:-1 tvg-name="ARB TV" group-title="Azərbaycan",ARB TV
 http://flussonic.izone.az:80/arb/mono.m3u8
@@ -8910,7 +8910,7 @@ http://flussonic.izone.az:80/arb24/mono.m3u8
 https://rtmp.baku.tv/hls/bakutv.m3u8
 
 #EXTINF:-1 tvg-name="Real TV" group-title="Azərbaycan",Real TV
-http://flussonic.izone.az:80/realtv/mono.m3u8
+http://185.118.50.218/realtv/video.m3u8
 
 #EXTINF:-1 tvg-name="APA TV" group-title="Azərbaycan",APA TV
 http://stream.apa.tv/apastream/index.m3u8
@@ -8922,7 +8922,7 @@ https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/mai
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 
 #EXTINF:-1 tvg-name="EL TV" group-title="Azərbaycan",EL TV
-http://85.132.53.162:1935/live/eltv/playlist.m3u8
+https://live.eltv.az/live/eltv/playlist.m3u8
 
 #EXTINF:-1 tvg-name="Show Plus" group-title="Beynəlxalq",Show Plus
 https://rtmp.showplus.tv/hls/myshow.m3u8
@@ -8939,7 +8939,7 @@ https://mahnitvonline.xyz/mahnitv/index.m3u8
 
 
 #EXTINF:-1 tvg-name="CBC Sport" group-title="Azərbaycan",CBC Sport
-http://flussonic.izone.az:80/cbcsporthd/mono.m3u8
+https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8
 
 #EXTINF:-1 tvg-name="İdman Azərbaycan" group-title="Azərbaycan",İdman Azərbaycan
 http://flussonic.izone.az:80/idmanaz/mono.m3u8
