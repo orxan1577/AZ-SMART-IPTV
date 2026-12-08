@@ -80,7 +80,7 @@ for e in backup:
 def check(e):
     return works(get_url(e))
 
-with ThreadPoolExecutor(max_workers=30) as pool:
+with ThreadPoolExecutor(max_workers=100) as pool:
     results = list(pool.map(check, main))
 
 output = []
