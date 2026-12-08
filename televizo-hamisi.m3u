@@ -8990,3 +8990,6 @@ http://cineplus-yesilcam.supersatadmin.workers.dev/cineplusyesilcam.m3u8
 #EXTINF:-1 tvg-name="Cine 1" group-title="Türkiyə",Cine 1
 http://canliyayin.cine1.com.tr/memfs/cbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8
 
+
+#EXTINF:-1 group-title="Adult",Hustler TV
+http://5.57.74.130:8000/play/a0df/index.m3u8
