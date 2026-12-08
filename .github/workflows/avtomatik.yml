@@ -1,9 +1,13 @@
-name: AZ SMART IPTV Auto Check
+name: AZ SMART IPTV Auto Repair
 
 on:
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
+
+concurrency:
+  group: az-smart-iptv-repair
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -12,6 +16,7 @@ jobs:
   yoxla:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
       - uses: actions/checkout@v4
 
@@ -21,11 +26,12 @@ jobs:
 
       - run: pip install requests
 
-      - run: python yoxla.py
+      - name: Kanalları yoxla və təmir et
+        run: python yoxla.py
 
       - name: GitHub-a yenilə
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add televizo-hamisi.m3u kanal-xetalari.txt
-          git diff --cached --quiet || (git commit -m "Automatic IPTV update" && git push)
+          git diff --cached --quiet || (git commit -m "Automatic IPTV repair" && git push)
