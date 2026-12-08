@@ -8,8 +8,7 @@ BACKUP = "elave-kanallar.m3u"
 REPORT = "kanal-xetalari.txt"
 
 def read_m3u(path):
-    entries = []
-    current = []
+    entries, current = [], []
     try:
         lines = open(path, encoding="utf-8", errors="ignore").read().splitlines()
     except FileNotFoundError:
@@ -17,47 +16,55 @@ def read_m3u(path):
 
     for line in lines:
         line = line.strip()
-        if not line:
-            continue
         if line.startswith("#EXTINF"):
             if current:
                 entries.append(current)
             current = [line]
         elif current:
             current.append(line)
+
     if current:
         entries.append(current)
     return entries
 
-def url_of(entry):
-    return next((x for x in reversed(entry) if x.startswith("http")), "")
+def get_url(entry):
+    return next((x for x in reversed(entry)
+                 if x.startswith(("http://", "https://"))), "")
 
-def name_of(entry):
-    return entry[0].split(",")[-1].strip() if entry else ""
+def get_name(entry):
+    return entry[0].split(",")[-1].strip()
 
-def norm(s):
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+def norm(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
 
 def works(url):
     if not url:
         return False
     try:
-        r = requests.get(url, timeout=8, headers={"User-Agent":"Mozilla/5.0"})
+        h = {"User-Agent": "Mozilla/5.0"}
+        r = requests.get(url, headers=h, timeout=6, stream=True)
         if r.status_code != 200:
+            r.close()
             return False
-        body = r.text[:100000]
-        if "#EXTM3U" not in body:
-            return len(r.content) > 1024
-        for line in body.splitlines():
-            line = line.strip()
-            if line and not line.startswith("#"):
-                seg = urljoin(url, line)
-                q = requests.get(seg, timeout=8, stream=True,
-                                 headers={"User-Agent":"Mozilla/5.0"})
-                ok = q.status_code == 200
-                q.close()
-                return ok
-        return False
+
+        data = r.raw.read(65536)
+        r.close()
+        text = data.decode("utf-8", errors="ignore")
+
+        if "#EXTM3U" in text:
+            for line in text.splitlines():
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    segment = urljoin(url, line)
+                    s = requests.get(segment, headers=h,
+                                     timeout=6, stream=True)
+                    ok = s.status_code == 200
+                    s.close()
+                    return ok
+            return False
+
+        return len(data) > 100
+
     except Exception:
         return False
 
@@ -66,16 +73,14 @@ backup = read_m3u(BACKUP)
 
 alternatives = {}
 for e in backup:
-    n = norm(name_of(e))
-    u = url_of(e)
-    if n and u:
-        alternatives.setdefault(n, []).append(e)
+    key = norm(get_name(e))
+    if key and get_url(e):
+        alternatives.setdefault(key, []).append(e)
 
 def check(e):
-    u = url_of(e)
-    return works(u)
+    return works(get_url(e))
 
-with ThreadPoolExecutor(max_workers=40) as pool:
+with ThreadPoolExecutor(max_workers=30) as pool:
     results = list(pool.map(check, main))
 
 output = []
@@ -89,10 +94,11 @@ for e, ok in zip(main, results):
         good += 1
         continue
 
-    n = norm(name_of(e))
     replacement = None
-    for candidate in alternatives.get(n, []):
-        if works(url_of(candidate)):
+    key = norm(get_name(e))
+
+    for candidate in alternatives.get(key, [])[:2]:
+        if works(get_url(candidate)):
             replacement = candidate
             break
 
@@ -100,17 +106,17 @@ for e, ok in zip(main, results):
         output.append(replacement)
         replaced += 1
     else:
-        errors.append(name_of(e) + " | " + url_of(e))
+        output.append(e)
+        errors.append(get_name(e) + " | " + get_url(e))
 
 with open(MAIN, "w", encoding="utf-8") as f:
     f.write("#EXTM3U\n")
     for e in output:
-        for line in e:
-            f.write(line + "\n")
+        f.write("\n".join(e) + "\n")
 
 with open(REPORT, "w", encoding="utf-8") as f:
     f.write("\n".join(errors))
 
 print("İşləyən saxlanıldı:", good)
 print("Alternativlə əvəz edildi:", replaced)
-print("Alternativ tapılmadı:", len(errors))
+print("İşləməyən, köhnə linki saxlanılan:", len(errors))
